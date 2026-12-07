@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -6,6 +7,8 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { Icon } from "./Icons";
 import { useAuth } from "../lib/auth";
+
+type ThemeMode = "system" | "dark" | "light";
 
 const nav = [
   ["/dashboard", "Dashboard", "grid"],
@@ -26,66 +29,106 @@ export default function AppShell({
 
   const [open, setOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  const [theme, setTheme] = useState<ThemeMode>("system");
   const [themeReady, setThemeReady] = useState(false);
 
+  // Restore saved theme preference.
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("qi_theme");
-  
-    if (savedTheme === "light" || savedTheme === "dark") {
+
+    if (
+      savedTheme === "system" ||
+      savedTheme === "dark" ||
+      savedTheme === "light"
+    ) {
       setTheme(savedTheme);
     }
-  
+
     setThemeReady(true);
   }, []);
-  
+
+  // Apply selected theme and follow operating-system changes.
   useEffect(() => {
     if (!themeReady) return;
-  
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-  
+
+    const mediaQuery = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    );
+
+    const applyTheme = () => {
+      const effectiveTheme =
+        theme === "system"
+          ? mediaQuery.matches
+            ? "dark"
+            : "light"
+          : theme;
+
+      document.documentElement.dataset.theme = effectiveTheme;
+      document.documentElement.dataset.themeMode = theme;
+      document.documentElement.style.colorScheme = effectiveTheme;
+    };
+
+    applyTheme();
+
     window.localStorage.setItem("qi_theme", theme);
-  }, [theme, themeReady]);
-  
-  useEffect(() => {
-  async function checkAdmin() {
-    try {
-      const token = window.localStorage.getItem("qi_token");
 
-      if (!token) {
-        return;
-      }
+    if (theme === "system") {
+      mediaQuery.addEventListener("change", applyTheme);
 
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL ||
-        "https://quantuminsight-backend.onrender.com";
-
-      const response = await fetch(
-        `${API_URL}/api/admin/users`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (response.ok) {
-        setIsAdmin(true);
-      }
-    } catch {
-      setIsAdmin(false);
+      return () => {
+        mediaQuery.removeEventListener("change", applyTheme);
+      };
     }
-  }
+  }, [theme, themeReady]);
 
-  checkAdmin();
-}, []);
+  // Check administrator access.
+  useEffect(() => {
+    async function checkAdmin() {
+      try {
+        const token = window.localStorage.getItem("qi_token");
+
+        if (!token) return;
+
+        const API_URL =
+          process.env.NEXT_PUBLIC_API_URL ||
+          "https://quantuminsight-backend.onrender.com";
+
+        const response = await fetch(
+          `${API_URL}/api/admin/users`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (response.ok) {
+          setIsAdmin(true);
+        }
+      } catch {
+        setIsAdmin(false);
+      }
+    }
+
+    checkAdmin();
+  }, []);
 
   const authPage =
     pathname === "/login" ||
     pathname === "/register";
 
   if (authPage) return <>{children}</>;
+
+  const themeOptions: {
+    value: ThemeMode;
+    label: string;
+    icon: string;
+  }[] = [
+    { value: "system", label: "System", icon: "◐" },
+    { value: "dark", label: "Dark", icon: "☾" },
+    { value: "light", label: "Light", icon: "☀" },
+  ];
 
   return (
     <div className="app-bg min-h-screen">
@@ -118,9 +161,7 @@ export default function AppShell({
         {/* Navigation */}
         <div className="shrink-0 px-4 py-5">
           <div className="mb-3 flex items-center justify-between px-2">
-            <div className="side-label">
-              Workspace
-            </div>
+            <div className="side-label">Workspace</div>
 
             <span className="text-[9px] font-bold uppercase tracking-widest text-slate-700">
               6 tools
@@ -153,9 +194,7 @@ export default function AppShell({
                     <Icon name={icon} size={17} />
                   </span>
 
-                  <span className="flex-1">
-                    {label}
-                  </span>
+                  <span className="flex-1">{label}</span>
 
                   {active && (
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,.7)]" />
@@ -164,47 +203,37 @@ export default function AppShell({
               );
             })}
           </nav>
+
           {isAdmin && (
             <div className="mt-5">
               <div className="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
                 Administration
               </div>
-          
+
               <Link
                 href="/admin/users"
                 onClick={() => setOpen(false)}
                 className={`side-link group ${
-                  pathname === "/admin/users"
-                    ? "active"
-                    : ""
+                  pathname === "/admin/users" ? "active" : ""
                 }`}
               >
-                <span
-                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition ${
-                    pathname === "/admin/users"
-                      ? "bg-cyan-400/10 text-cyan-300"
-                      : "bg-transparent text-slate-500 group-hover:bg-white/[0.04] group-hover:text-slate-300"
-                  }`}
-                >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg">
                   <Icon name="settings" size={17} />
                 </span>
-          
-                <span className="flex-1">
-                  User Management
-                </span>
-          
+
+                <span className="flex-1">User Management</span>
+
                 {pathname === "/admin/users" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,.7)]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
                 )}
               </Link>
             </div>
           )}
         </div>
 
-        {/* Spacer */}
         <div className="min-h-4 flex-1" />
 
-        {/* Lab Card */}
+        {/* Quantum Lab */}
         <div className="shrink-0 px-4 pb-4">
           <div className="upgrade-card relative overflow-hidden">
             <div className="absolute -right-8 -top-8 h-20 w-20 rounded-full bg-cyan-400/10 blur-2xl" />
@@ -245,8 +274,7 @@ export default function AppShell({
             className="mb-3 flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-3 transition hover:border-cyan-400/10 hover:bg-white/[0.04]"
           >
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cyan-400/20 bg-cyan-400/10 text-sm font-black text-cyan-300">
-              {user?.name?.slice(0, 1).toUpperCase() ||
-                "Q"}
+              {user?.name?.slice(0, 1).toUpperCase() || "Q"}
             </div>
 
             <div className="min-w-0">
@@ -280,7 +308,7 @@ export default function AppShell({
         </div>
       </aside>
 
-      {/* Main */}
+      {/* Main application */}
       <div className="lg:pl-[248px]">
         {/* Topbar */}
         <header className="topbar">
@@ -306,44 +334,50 @@ export default function AppShell({
           </div>
 
           <div className="ml-auto flex items-center gap-3">
+            {/* Three-mode theme selector */}
+            <div
+              className="theme-selector"
+              role="group"
+              aria-label="Choose appearance"
+            >
+              {themeOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setTheme(option.value)}
+                  className={`theme-option ${
+                    theme === option.value ? "selected" : ""
+                  }`}
+                  aria-pressed={theme === option.value}
+                  title={`${option.label} mode`}
+                >
+                  <span aria-hidden="true">{option.icon}</span>
+                  <span>{option.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* New analysis */}
             <Link
               href="/analyzer"
               className="top-action hidden sm:flex"
             >
               <Icon name="zap" size={15} />
-              <button
-                type="button"
-                onClick={() =>
-                  setTheme((current) =>
-                    current === "dark" ? "light" : "dark"
-                  )
-                }
-                className="top-action"
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-                title="Change color theme"
-              >
-                <span aria-hidden="true">
-                  {theme === "dark" ? "☀" : "☾"}
-                </span>
-                <span className="hidden sm:inline">
-                  {theme === "dark" ? "Light mode" : "Dark mode"}
-                </span>
-              </button>
               New analysis
             </Link>
 
+            {/* Settings */}
             <Link
               href="/settings"
               className="group flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-2 py-1.5 transition hover:border-cyan-400/10 hover:bg-white/[0.04]"
               title={user?.name || "Settings"}
             >
               <span className="avatar">
-                {user?.name?.slice(0, 1).toUpperCase() ||
-                  "Q"}
+                {user?.name?.slice(0, 1).toUpperCase() || "Q"}
               </span>
 
               <span className="hidden max-w-[120px] truncate text-xs font-semibold text-slate-400 transition group-hover:text-slate-200 md:block">
-                {user?.name || "Settings"}
+                Settings
               </span>
             </Link>
           </div>
@@ -353,7 +387,6 @@ export default function AppShell({
         <main className="mx-auto min-h-screen max-w-[1500px] px-4 pb-14 pt-7 sm:px-6 lg:px-8">
           {children}
 
-          {/* Footer */}
           <footer className="mt-16 border-t border-white/5 pt-6">
             <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
               <p className="text-xs text-slate-500">
