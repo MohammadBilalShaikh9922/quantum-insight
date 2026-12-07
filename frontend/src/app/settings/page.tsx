@@ -1,3 +1,4 @@
+
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -6,6 +7,21 @@ import { useAuth, useRequireAuth } from "../../lib/auth";
 const API =
   process.env.NEXT_PUBLIC_API_URL ||
   "https://quantuminsight-backend.onrender.com";
+
+const cardStyle: React.CSSProperties = {
+  boxSizing: "border-box",
+  width: "100%",
+  maxWidth: "100%",
+  minWidth: 0,
+  padding: "24px",
+  overflow: "hidden",
+};
+
+const inputClass =
+  "block w-full min-w-0 max-w-full box-border rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-cyan-400/50 focus:ring-2 focus:ring-cyan-400/10";
+
+const labelClass =
+  "mb-2 block text-sm font-medium text-slate-300";
 
 export default function SettingsPage() {
   useRequireAuth();
@@ -26,13 +42,14 @@ export default function SettingsPage() {
   const [passwordMessage, setPasswordMessage] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
-  /* Delete account state */
   const [showDeleteAccount, setShowDeleteAccount] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [deleteError, setDeleteError] = useState("");
 
-  async function handleNameChange(event: FormEvent<HTMLFormElement>) {
+  async function handleNameChange(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     setNameMessage("");
@@ -48,16 +65,19 @@ export default function SettingsPage() {
     setNameLoading(true);
 
     try {
-      const response = await fetch(`${API}/api/auth/profile/name`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          name: trimmedName,
-        }),
-      });
+      const response = await fetch(
+        `${API}/api/auth/profile/name`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -154,16 +174,19 @@ export default function SettingsPage() {
     setDeleteLoading(true);
 
     try {
-      const response = await fetch(`${API}/api/auth/account`, {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          password: deletePassword,
-        }),
-      });
+      const response = await fetch(
+        `${API}/api/auth/account`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            password: deletePassword,
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -195,10 +218,20 @@ export default function SettingsPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl space-y-6">
-      {/* Header */}
-      <section>
-        <div className="text-sm uppercase tracking-[0.25em] text-cyan-400">
+    <main
+      className="settings-page mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-6"
+      style={{
+        boxSizing: "border-box",
+        width: "100%",
+        maxWidth: "1024px",
+        minWidth: 0,
+        padding: "0 12px",
+        overflowX: "clip",
+      }}
+    >
+      {/* PAGE HEADER */}
+      <section className="w-full min-w-0">
+        <div className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-400">
           Account
         </div>
 
@@ -206,51 +239,54 @@ export default function SettingsPage() {
           Settings
         </h1>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 max-w-full break-words text-sm leading-6 text-slate-400">
           Manage your QuantumInsight profile and account security.
         </p>
       </section>
 
-      {/* Profile */}
-      <section className="card">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+      {/* PROFILE CARD */}
+      <section
+        className="card w-full min-w-0 max-w-full rounded-2xl"
+        style={cardStyle}
+      >
+        <div className="flex w-full min-w-0 flex-col gap-4 sm:flex-row sm:items-center">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-2xl font-semibold text-cyan-300 ring-1 ring-cyan-400/20">
             {user.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
 
-          <div>
-            <h2 className="text-xl font-semibold text-white">
+          <div className="w-full min-w-0 flex-1">
+            <h2 className="max-w-full break-words text-xl font-semibold text-white">
               {user.name}
             </h2>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 max-w-full break-all text-sm leading-6 text-slate-400">
               {user.email}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Change name */}
-      <section className="card">
-        <div className="mb-6">
-          <h2 className="text-xl font-semibold text-white">
+      {/* PROFILE INFORMATION */}
+      <section
+        className="card w-full min-w-0 max-w-full rounded-2xl"
+        style={cardStyle}
+      >
+        <div className="mb-6 min-w-0">
+          <h2 className="break-words text-xl font-semibold text-white">
             Profile Information
           </h2>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 break-words text-sm leading-6 text-slate-400">
             Update the name displayed across QuantumInsight.
           </p>
         </div>
 
         <form
           onSubmit={handleNameChange}
-          className="space-y-5"
+          className="flex w-full min-w-0 flex-col gap-5"
         >
-          <div>
-            <label
-              htmlFor="name"
-              className="mb-2 block text-sm font-medium text-slate-300"
-            >
+          <div className="w-full min-w-0">
+            <label htmlFor="name" className={labelClass}>
               Name
             </label>
 
@@ -258,57 +294,61 @@ export default function SettingsPage() {
               id="name"
               type="text"
               value={name}
-              onChange={(event) =>
-                setName(event.target.value)
-              }
+              onChange={(event) => setName(event.target.value)}
               maxLength={80}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-cyan-400/50 focus:ring-2 focus:ring-cyan-400/10"
+              className={inputClass}
               placeholder="Enter your name"
+              autoComplete="name"
             />
           </div>
 
           {nameError && (
-            <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300">
+            <div className="w-full min-w-0 break-words rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm leading-6 text-red-500">
               {nameError}
             </div>
           )}
 
           {nameMessage && (
-            <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
+            <div className="w-full min-w-0 break-words rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm leading-6 text-emerald-500">
               {nameMessage}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={nameLoading}
-            className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {nameLoading ? "Saving..." : "Save Name"}
-          </button>
+          <div>
+            <button
+              type="submit"
+              disabled={nameLoading}
+              className="max-w-full rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {nameLoading ? "Saving..." : "Save Name"}
+            </button>
+          </div>
         </form>
       </section>
 
-      {/* Change password */}
-      <section className="card">
-        <div className="mb-6">
-          <h2 className="text-xl font-semibold text-white">
+      {/* CHANGE PASSWORD */}
+      <section
+        className="card w-full min-w-0 max-w-full rounded-2xl"
+        style={cardStyle}
+      >
+        <div className="mb-6 min-w-0">
+          <h2 className="break-words text-xl font-semibold text-white">
             Change Password
           </h2>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 break-words text-sm leading-6 text-slate-400">
             Update your password to keep your account secure.
           </p>
         </div>
 
         <form
           onSubmit={handlePasswordChange}
-          className="space-y-5"
+          className="flex w-full min-w-0 flex-col gap-5"
         >
-          <div>
+          <div className="w-full min-w-0">
             <label
               htmlFor="current-password"
-              className="mb-2 block text-sm font-medium text-slate-300"
+              className={labelClass}
             >
               Current Password
             </label>
@@ -321,15 +361,16 @@ export default function SettingsPage() {
                 setCurrentPassword(event.target.value)
               }
               maxLength={128}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-cyan-400/50 focus:ring-2 focus:ring-cyan-400/10"
+              className={inputClass}
               placeholder="Enter current password"
+              autoComplete="current-password"
             />
           </div>
 
-          <div>
+          <div className="w-full min-w-0">
             <label
               htmlFor="new-password"
-              className="mb-2 block text-sm font-medium text-slate-300"
+              className={labelClass}
             >
               New Password
             </label>
@@ -343,15 +384,16 @@ export default function SettingsPage() {
               }
               minLength={8}
               maxLength={128}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-cyan-400/50 focus:ring-2 focus:ring-cyan-400/10"
+              className={inputClass}
               placeholder="Enter new password"
+              autoComplete="new-password"
             />
           </div>
 
-          <div>
+          <div className="w-full min-w-0">
             <label
               htmlFor="confirm-password"
-              className="mb-2 block text-sm font-medium text-slate-300"
+              className={labelClass}
             >
               Confirm New Password
             </label>
@@ -365,44 +407,50 @@ export default function SettingsPage() {
               }
               minLength={8}
               maxLength={128}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-cyan-400/50 focus:ring-2 focus:ring-cyan-400/10"
+              className={inputClass}
               placeholder="Confirm new password"
+              autoComplete="new-password"
             />
           </div>
 
           {passwordError && (
-            <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300">
+            <div className="w-full min-w-0 break-words rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm leading-6 text-red-500">
               {passwordError}
             </div>
           )}
 
           {passwordMessage && (
-            <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
+            <div className="w-full min-w-0 break-words rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm leading-6 text-emerald-500">
               {passwordMessage}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={passwordLoading}
-            className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {passwordLoading
-              ? "Changing..."
-              : "Change Password"}
-          </button>
+          <div>
+            <button
+              type="submit"
+              disabled={passwordLoading}
+              className="max-w-full rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {passwordLoading
+                ? "Changing..."
+                : "Change Password"}
+            </button>
+          </div>
         </form>
       </section>
 
-      {/* Logout */}
-      <section className="card border-red-400/10">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+      {/* SIGN OUT */}
+      <section
+        className="card w-full min-w-0 max-w-full rounded-2xl"
+        style={cardStyle}
+      >
+        <div className="flex w-full min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex-1">
             <h2 className="text-lg font-semibold text-white">
               Sign Out
             </h2>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 break-words text-sm leading-6 text-slate-400">
               Sign out of your QuantumInsight account on this device.
             </p>
           </div>
@@ -410,27 +458,33 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={logout}
-            className="rounded-xl border border-red-400/20 bg-red-400/10 px-5 py-3 text-sm font-semibold text-red-300 transition hover:bg-red-400/20"
+            className="w-fit max-w-full shrink-0 rounded-xl border border-red-400/20 bg-red-400/10 px-5 py-3 text-sm font-semibold text-red-300 transition hover:bg-red-400/20"
           >
             Log out
           </button>
         </div>
       </section>
 
-      {/* Danger Zone */}
-      <section className="rounded-2xl border border-red-500/30 bg-red-500/[0.04] p-6 shadow-lg shadow-red-950/10">
-        <div className="mb-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-400/20 bg-red-400/10 text-red-300">
+      {/* DANGER ZONE */}
+      <section
+        className="w-full min-w-0 max-w-full rounded-2xl border border-red-500/30 bg-red-500/[0.04] shadow-lg shadow-red-950/10"
+        style={{
+          ...cardStyle,
+          padding: "24px",
+        }}
+      >
+        <div className="mb-6 min-w-0">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/20 bg-red-400/10 text-red-300">
               !
             </div>
 
-            <div>
-              <h2 className="text-xl font-semibold text-red-300">
+            <div className="min-w-0 flex-1">
+              <h2 className="break-words text-xl font-semibold text-red-300">
                 Danger Zone
               </h2>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 break-words text-sm leading-6 text-slate-400">
                 Permanent account and data actions.
               </p>
             </div>
@@ -438,13 +492,13 @@ export default function SettingsPage() {
         </div>
 
         {!showDeleteAccount ? (
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 className="text-base font-semibold text-white">
+          <div className="flex w-full min-w-0 flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 flex-1">
+              <h3 className="break-words text-base font-semibold text-white">
                 Delete Account
               </h3>
 
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
+              <p className="mt-1 max-w-2xl break-words text-sm leading-6 text-slate-400">
                 Permanently delete your QuantumInsight account.
                 This action cannot be undone.
               </p>
@@ -456,27 +510,27 @@ export default function SettingsPage() {
                 setShowDeleteAccount(true);
                 setDeleteError("");
               }}
-              className="shrink-0 rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-300 transition hover:bg-red-500/20"
+              className="w-fit max-w-full shrink-0 rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-300 transition hover:bg-red-500/20"
             >
               Delete Account
             </button>
           </div>
         ) : (
-          <div className="rounded-2xl border border-red-400/20 bg-slate-950/50 p-5">
-            <h3 className="text-lg font-semibold text-white">
+          <div className="w-full min-w-0 rounded-2xl border border-red-400/20 bg-slate-950/50 p-5">
+            <h3 className="break-words text-lg font-semibold text-white">
               Permanently delete your account?
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-slate-400">
+            <p className="mt-2 break-words text-sm leading-6 text-slate-400">
               This will permanently remove your QuantumInsight
               account. You will be signed out and will not be able
               to recover the account after deletion.
             </p>
 
-            <div className="mt-5">
+            <div className="mt-5 w-full min-w-0">
               <label
                 htmlFor="delete-password"
-                className="mb-2 block text-sm font-medium text-slate-300"
+                className={labelClass}
               >
                 Confirm your current password
               </label>
@@ -489,18 +543,19 @@ export default function SettingsPage() {
                   setDeletePassword(event.target.value)
                 }
                 maxLength={128}
-                className="w-full rounded-xl border border-red-400/20 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-red-400/50 focus:ring-2 focus:ring-red-400/10"
+                className={inputClass}
                 placeholder="Enter your current password"
+                autoComplete="current-password"
               />
             </div>
 
             {deleteError && (
-              <div className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300">
+              <div className="mt-4 w-full min-w-0 break-words rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm leading-6 text-red-400">
                 {deleteError}
               </div>
             )}
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex w-full min-w-0 flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => {
@@ -509,7 +564,7 @@ export default function SettingsPage() {
                   setDeleteError("");
                 }}
                 disabled={deleteLoading}
-                className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+                className="max-w-full rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -518,7 +573,7 @@ export default function SettingsPage() {
                 type="button"
                 onClick={handleDeleteAccount}
                 disabled={deleteLoading}
-                className="rounded-xl bg-red-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="max-w-full rounded-xl bg-red-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-400 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {deleteLoading
                   ? "Deleting Account..."
