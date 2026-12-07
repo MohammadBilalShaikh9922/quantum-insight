@@ -2149,3 +2149,115 @@ main:has(input[placeholder="Enter your name"]) label {
   max-width: 100%;
   box-sizing: border-box;
 }
+
+
+/* ==========================================
+   QUANTUMINSIGHT - RESULT PANEL OVERFLOW FIX
+   Applies to AI Debugger and Optimizer
+========================================== */
+
+.qi-tool-page,
+.qi-tool-page * {
+  box-sizing: border-box;
+}
+
+.qi-tool-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* Prevent cards and nested sections from expanding */
+.qi-tool-page .card,
+.qi-tool-page section,
+.qi-tool-page article,
+.qi-tool-page [class*="panel"],
+.qi-tool-page [class*="result"],
+.qi-tool-page [class*="report"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Force headings and normal text to wrap */
+.qi-tool-page h1,
+.qi-tool-page h2,
+.qi-tool-page h3,
+.qi-tool-page p,
+.qi-tool-page li,
+.qi-tool-page span,
+.qi-tool-page strong,
+.qi-tool-page label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Lists */
+.qi-tool-page ul,
+.qi-tool-page ol {
+  max-width: 100%;
+  padding-left: 1.25rem;
+}
+
+/* Code blocks: scroll inside the code container */
+.qi-tool-page pre {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  box-sizing: border-box;
+}
+
+.qi-tool-page pre code {
+  display: block;
+  min-width: max-content;
+  max-width: none;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Tables */
+.qi-tool-page table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.qi-tool-page th,
+.qi-tool-page td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Grid and flex children */
+.qi-tool-page .grid > *,
+.qi-tool-page .flex > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Inputs and textareas */
+.qi-tool-page input,
+.qi-tool-page textarea,
+.qi-tool-page select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .qi-tool-page {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .qi-tool-page pre {
+    font-size: 12px;
+  }
+}
+
