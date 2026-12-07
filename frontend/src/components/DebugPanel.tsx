@@ -12,9 +12,23 @@ export default function DebugPanel({
 
   const suggestedFix = result.suggested_fix;
 
-  return (
-    <div className="card w-full min-w-0 max-w-full overflow-hidden space-y-4 box-border">
+  const panelStyle = {
+    width: "100%",
+    maxWidth: "100%",
+    minWidth: 0,
+    boxSizing: "border-box" as const,
+  };
 
+  const cardStyle = {
+    ...panelStyle,
+    padding: "20px",
+  };
+
+  return (
+    <div
+      className="card w-full min-w-0 max-w-full overflow-hidden space-y-4"
+      style={cardStyle}
+    >
       {/* Debug Result Header */}
       <h3 className="max-w-full break-words font-bold text-cyan-500">
         Debug result
@@ -35,16 +49,14 @@ export default function DebugPanel({
       {/* Suggestions */}
       {result.suggestions?.length > 0 && (
         <ul className="w-full min-w-0 max-w-full list-disc space-y-2 pl-5">
-          {result.suggestions.map(
-            (x: string, i: number) => (
-              <li
-                key={i}
-                className="min-w-0 max-w-full break-words leading-6 [overflow-wrap:anywhere]"
-              >
-                {x}
-              </li>
-            )
-          )}
+          {result.suggestions.map((x: string, i: number) => (
+            <li
+              key={i}
+              className="min-w-0 max-w-full break-words leading-6 [overflow-wrap:anywhere]"
+            >
+              {x}
+            </li>
+          ))}
         </ul>
       )}
 
@@ -76,9 +88,7 @@ export default function DebugPanel({
                   : "text-slate-500"
               }
             >
-              {result.changed
-                ? "Applied"
-                : "Not applied"}
+              {result.changed ? "Applied" : "Not applied"}
             </span>
           </div>
 
@@ -99,15 +109,17 @@ export default function DebugPanel({
             <div className="w-full min-w-0 max-w-full space-y-3">
 
               <div className="w-full min-w-0 max-w-full">
-
                 <p className="mb-2 break-words text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">
                   Suggested Fix
                 </p>
 
-                {/* Scrollable code container */}
+                {/* Suggested Code */}
                 <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-cyan-400/20 bg-slate-100 dark:bg-slate-950">
-                  <pre className="block w-full min-w-0 max-w-full overflow-x-auto p-4 text-sm leading-6 text-slate-800 dark:text-slate-200">
-                    <code className="block w-max min-w-full whitespace-pre">
+                  <pre
+                    className="block w-full min-w-0 max-w-full overflow-x-auto p-4 text-sm leading-6 text-slate-800 dark:text-slate-200"
+                    style={{ overscrollBehaviorX: "contain" }}
+                  >
+                    <code className="whitespace-pre">
                       {suggestedFix.code}
                     </code>
                   </pre>
@@ -145,9 +157,7 @@ export default function DebugPanel({
                 <button
                   type="button"
                   className="btn btn-primary w-full min-w-0 max-w-full"
-                  onClick={() =>
-                    onApplyFix(suggestedFix.code)
-                  }
+                  onClick={() => onApplyFix(suggestedFix.code)}
                 >
                   Apply Suggested Fix
                 </button>
@@ -164,8 +174,11 @@ export default function DebugPanel({
               </p>
 
               <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-300/40 bg-slate-100 dark:bg-slate-950">
-                <pre className="block w-full min-w-0 max-w-full overflow-x-auto p-4 text-sm leading-6 text-slate-800 dark:text-slate-200">
-                  <code className="block w-max min-w-full whitespace-pre">
+                <pre
+                  className="block w-full min-w-0 max-w-full overflow-x-auto p-4 text-sm leading-6 text-slate-800 dark:text-slate-200"
+                  style={{ overscrollBehaviorX: "contain" }}
+                >
+                  <code className="whitespace-pre">
                     {result.fixed_code}
                   </code>
                 </pre>
