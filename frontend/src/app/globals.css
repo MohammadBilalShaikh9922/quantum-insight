@@ -2119,3 +2119,33 @@ main:has(input[placeholder="Enter your name"]) label {
     padding: 16px !important;
   }
 }
+
+
+/* QuantumInsight tool page layout protection */
+
+.qi-tool-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.qi-tool-page *,
+.qi-tool-page *::before,
+.qi-tool-page *::after {
+  box-sizing: border-box;
+}
+
+.qi-tool-page .card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.qi-tool-page textarea,
+.qi-tool-page input,
+.qi-tool-page select {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
