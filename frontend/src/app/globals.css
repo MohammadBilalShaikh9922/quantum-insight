@@ -1630,3 +1630,308 @@ footer span {
   }
 }
 
+
+/* =====================================================
+   QUANTUMINSIGHT - GLOBAL LIGHT THEME ENGINE
+   Applies to the entire application
+===================================================== */
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --page-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --text-color: #172033;
+  --muted-text: #64748b;
+  --border-color: #e2e8f0;
+}
+
+/* -----------------------------------------
+   1. APPLICATION BACKGROUNDS
+----------------------------------------- */
+
+html[data-theme="light"] body,
+html[data-theme="light"] .app-bg {
+  background: #f1f5f9 !important;
+  color: #172033;
+}
+
+html[data-theme="light"] .app-bg [class*="bg-slate-950"],
+html[data-theme="light"] .app-bg [class*="bg-slate-900"],
+html[data-theme="light"] .app-bg [class*="bg-slate-800"] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .app-bg [class*="bg-white/["] {
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .app-bg [class*="bg-black/"] {
+  background-color: #f1f5f9 !important;
+}
+
+/* -----------------------------------------
+   2. TEXT COLORS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg .text-white,
+html[data-theme="light"] .app-bg .text-slate-100,
+html[data-theme="light"] .app-bg .text-slate-200,
+html[data-theme="light"] .app-bg .text-slate-300 {
+  color: #172033 !important;
+}
+
+html[data-theme="light"] .app-bg .text-slate-400 {
+  color: #526078 !important;
+}
+
+html[data-theme="light"] .app-bg .text-slate-500,
+html[data-theme="light"] .app-bg .text-slate-600 {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .app-bg .text-slate-700 {
+  color: #475569 !important;
+}
+
+/* Preserve accent colors */
+html[data-theme="light"] .app-bg .text-cyan-300,
+html[data-theme="light"] .app-bg .text-cyan-400 {
+  color: #087eaa !important;
+}
+
+html[data-theme="light"] .app-bg .text-blue-300,
+html[data-theme="light"] .app-bg .text-blue-400 {
+  color: #2563eb !important;
+}
+
+html[data-theme="light"] .app-bg .text-emerald-300,
+html[data-theme="light"] .app-bg .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .app-bg .text-rose-300,
+html[data-theme="light"] .app-bg .text-rose-400 {
+  color: #be123c !important;
+}
+
+html[data-theme="light"] .app-bg .text-purple-300,
+html[data-theme="light"] .app-bg .text-violet-300 {
+  color: #7c3aed !important;
+}
+
+/* -----------------------------------------
+   3. CARDS AND PANELS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg .card,
+html[data-theme="light"] .app-bg .metric,
+html[data-theme="light"] .app-bg .health-card,
+html[data-theme="light"] .app-bg .upgrade-card,
+html[data-theme="light"] .app-bg .history-metric {
+  background-color: #ffffff !important;
+  color: #172033 !important;
+  border-color: #dce3ed !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045);
+}
+
+/* Common Tailwind card backgrounds */
+html[data-theme="light"] .app-bg .rounded-xl,
+html[data-theme="light"] .app-bg .rounded-2xl {
+  border-color: #e2e8f0;
+}
+
+/* -----------------------------------------
+   4. BORDERS AND DIVIDERS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg [class*="border-white/"],
+html[data-theme="light"] .app-bg [class*="border-slate-700"],
+html[data-theme="light"] .app-bg [class*="border-slate-800"] {
+  border-color: #e2e8f0 !important;
+}
+
+/* -----------------------------------------
+   5. SIDEBAR AND HEADER
+----------------------------------------- */
+
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: #e2e8f0 !important;
+  color: #172033 !important;
+}
+
+html[data-theme="light"] .sidebar .side-link {
+  color: #526078;
+}
+
+html[data-theme="light"] .sidebar .side-link:hover,
+html[data-theme="light"] .sidebar .side-link.active {
+  background: #e8efff;
+  color: #1d4ed8;
+}
+
+/* -----------------------------------------
+   6. FORMS AND INPUTS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg input,
+html[data-theme="light"] .app-bg textarea,
+html[data-theme="light"] .app-bg select {
+  background-color: #ffffff !important;
+  color: #172033 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .app-bg input::placeholder,
+html[data-theme="light"] .app-bg textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="light"] .app-bg label {
+  color: #334155;
+}
+
+/* -----------------------------------------
+   7. BUTTONS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg .btn-secondary,
+html[data-theme="light"] .app-bg .top-action,
+html[data-theme="light"] .app-bg .icon-btn {
+  background-color: #ffffff;
+  color: #334155;
+  border-color: #dce3ed;
+}
+
+html[data-theme="light"] .app-bg .btn-primary {
+  color: #ffffff !important;
+}
+
+/* -----------------------------------------
+   8. TABLES AND HISTORY
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg table {
+  color: #172033;
+  background: #ffffff;
+}
+
+html[data-theme="light"] .app-bg th {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+html[data-theme="light"] .app-bg td {
+  color: #334155;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .history-metric {
+  background: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .history-metric-value {
+  color: #172033 !important;
+}
+
+html[data-theme="light"] .history-metric-label {
+  color: #64748b !important;
+}
+
+/* -----------------------------------------
+   9. CHARTS AND VISUALIZATIONS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg .recharts-text,
+html[data-theme="light"] .app-bg .recharts-cartesian-axis-tick-value {
+  fill: #64748b !important;
+}
+
+html[data-theme="light"] .app-bg .recharts-cartesian-grid line {
+  stroke: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .app-bg .recharts-default-tooltip {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border: 1px solid #dce3ed !important;
+}
+
+html[data-theme="light"] .app-bg .recharts-tooltip-label,
+html[data-theme="light"] .app-bg .recharts-tooltip-item {
+  color: #334155 !important;
+}
+
+/* -----------------------------------------
+   10. CODE EDITORS AND CODE BLOCKS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg pre {
+  background: #f1f5f9;
+  color: #172033;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .app-bg code {
+  overflow-wrap: anywhere;
+}
+
+/* -----------------------------------------
+   11. MODALS AND DROPDOWNS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg [role="dialog"],
+html[data-theme="light"] .app-bg [role="menu"],
+html[data-theme="light"] .app-bg [role="listbox"] {
+  background-color: #ffffff;
+  color: #172033;
+  border-color: #dce3ed;
+}
+
+/* -----------------------------------------
+   12. FOOTER
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg footer {
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+/* -----------------------------------------
+   13. AUTHENTICATION PAGES
+----------------------------------------- */
+
+html[data-theme="light"] body:has(.auth-shell) {
+  background: #f1f5f9 !important;
+  color: #172033;
+}
+
+html[data-theme="light"] .auth-shell {
+  background: #f1f5f9;
+  color: #172033;
+}
+
+html[data-theme="light"] .auth-panel,
+html[data-theme="light"] .auth-form {
+  background: #ffffff;
+  color: #172033;
+  border-color: #e2e8f0;
+}
+
+/* -----------------------------------------
+   14. THEME TRANSITIONS
+----------------------------------------- */
+
+html[data-theme="light"] .app-bg .card,
+html[data-theme="light"] .app-bg .metric,
+html[data-theme="light"] .app-bg .health-card,
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .topbar {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
