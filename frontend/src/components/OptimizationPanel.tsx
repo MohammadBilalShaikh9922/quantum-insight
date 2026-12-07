@@ -18,6 +18,19 @@ export default function OptimizationPanel({
   const optimized = data.optimized || {};
   const improvement = data.improvement || {};
 
+  const panelStyle: React.CSSProperties = {
+    width: "100%",
+    maxWidth: "100%",
+    minWidth: 0,
+    boxSizing: "border-box",
+  };
+
+  // Adds spacing inside each report card without moving the card itself.
+  const cardStyle: React.CSSProperties = {
+    ...panelStyle,
+    padding: "20px",
+  };
+
   const copyOptimizedCode = async () => {
     if (!optimizedCode) return;
 
@@ -54,13 +67,6 @@ export default function OptimizationPanel({
     },
   ];
 
-  const panelStyle = {
-    width: "100%",
-    maxWidth: "100%",
-    minWidth: 0,
-    boxSizing: "border-box" as const,
-  };
-
   return (
     <div
       className="w-full min-w-0 max-w-full space-y-6 overflow-hidden"
@@ -69,16 +75,13 @@ export default function OptimizationPanel({
       {/* Before vs After */}
       <section
         className="card w-full min-w-0 max-w-full overflow-hidden"
-        style={panelStyle}
+        style={cardStyle}
       >
         <h3 className="mb-4 break-words font-bold text-cyan-600 dark:text-cyan-400">
           Before vs After
         </h3>
 
-        <div
-          className="grid w-full min-w-0 max-w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-          style={panelStyle}
-        >
+        <div className="grid w-full min-w-0 max-w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {metrics.map((metric) => (
             <div
               key={metric.name}
@@ -105,7 +108,7 @@ export default function OptimizationPanel({
       {/* Optimization Status */}
       <section
         className="card w-full min-w-0 max-w-full overflow-hidden"
-        style={panelStyle}
+        style={cardStyle}
       >
         <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="w-full min-w-0 flex-1">
@@ -139,7 +142,7 @@ export default function OptimizationPanel({
       {optimizedCode && (
         <section
           className="card w-full min-w-0 max-w-full overflow-hidden"
-          style={panelStyle}
+          style={cardStyle}
         >
           <div className="mb-4 flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="w-full min-w-0 flex-1">
@@ -162,10 +165,7 @@ export default function OptimizationPanel({
           </div>
 
           {/* Code container */}
-          <div
-            className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950"
-            style={panelStyle}
-          >
+          <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950">
             <div className="flex min-w-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
               <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-slate-500">
                 Python
@@ -191,7 +191,7 @@ export default function OptimizationPanel({
       {/* Optimization Summary */}
       <section
         className="card w-full min-w-0 max-w-full overflow-hidden"
-        style={panelStyle}
+        style={cardStyle}
       >
         <h3 className="mb-4 break-words font-bold text-slate-900 dark:text-white">
           Optimization summary
