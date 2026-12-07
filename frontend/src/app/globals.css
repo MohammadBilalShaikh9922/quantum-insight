@@ -1001,6 +1001,233 @@ html[data-theme="light"] .recharts-cartesian-grid line {
   stroke: #dce3ed;
 }
 
+
+/* =========================================
+   QUANTUMINSIGHT - THREE MODE THEME SELECTOR
+========================================= */
+
+.theme-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #94a3b8;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-option:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.theme-option.selected {
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.2);
+}
+
+/* =========================================
+   LIGHT THEME SELECTOR
+========================================= */
+
+html[data-theme="light"] .theme-selector {
+  background: #ffffff;
+  border-color: #dce3ed;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .theme-option {
+  color: #64748b;
+}
+
+html[data-theme="light"] .theme-option:hover {
+  color: #172033;
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .theme-option.selected {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+/* =========================================
+   LIGHT THEME - APPLICATION SURFACES
+========================================= */
+
+html[data-theme="light"] .app-bg {
+  background:
+    radial-gradient(
+      circle at 70% -10%,
+      rgba(59, 130, 246, 0.08),
+      transparent 34%
+    ),
+    linear-gradient(135deg, #f8fafc, #eef3f9);
+  color: #172033;
+}
+
+html[data-theme="light"] .sidebar {
+  background: rgba(255, 255, 255, 0.97);
+  border-right-color: #e2e8f0;
+}
+
+html[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: #e2e8f0;
+}
+
+html[data-theme="light"] .sidebar .border-white\/5,
+html[data-theme="light"] main .border-white\/5 {
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .sidebar .bg-slate-950\/95 {
+  background: rgba(255, 255, 255, 0.97);
+}
+
+html[data-theme="light"] .sidebar .text-slate-200,
+html[data-theme="light"] .topbar .text-slate-200 {
+  color: #26354d;
+}
+
+html[data-theme="light"] .sidebar .text-slate-400,
+html[data-theme="light"] .topbar .text-slate-400 {
+  color: #64748b;
+}
+
+html[data-theme="light"] .sidebar .text-slate-500,
+html[data-theme="light"] .topbar .text-slate-500 {
+  color: #64748b;
+}
+
+html[data-theme="light"] .sidebar .text-slate-600 {
+  color: #64748b;
+}
+
+html[data-theme="light"] .upgrade-card {
+  background: linear-gradient(145deg, #effaff, #f5f3ff);
+  border-color: #dbeafe;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .metric,
+html[data-theme="light"] .health-card {
+  background: #ffffff;
+  color: #172033;
+  border-color: #dce3ed;
+}
+
+html[data-theme="light"] .btn-secondary,
+html[data-theme="light"] .top-action,
+html[data-theme="light"] .icon-btn {
+  background: #ffffff;
+  color: #334155;
+  border-color: #dce3ed;
+}
+
+html[data-theme="light"] .btn-secondary:hover,
+html[data-theme="light"] .top-action:hover,
+html[data-theme="light"] .icon-btn:hover {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background: #ffffff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .health-card h1,
+html[data-theme="light"] .health-card h2,
+html[data-theme="light"] .health-card h3,
+html[data-theme="light"] .health-card h4 {
+  color: #172033 !important;
+}
+
+html[data-theme="light"] .health-card p,
+html[data-theme="light"] .health-card span,
+html[data-theme="light"] .health-card label {
+  color: #526078;
+}
+
+html[data-theme="light"] .health-card .metric-value,
+html[data-theme="light"] .health-card .health-value,
+html[data-theme="light"] .health-card .score,
+html[data-theme="light"] .health-card .health-score {
+  color: #172033 !important;
+}
+
+html[data-theme="light"] .health-card svg text {
+  fill: #64748b !important;
+}
+
+html[data-theme="light"] .health-card .recharts-default-tooltip {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border-color: #dce3ed !important;
+}
+
+html[data-theme="light"] .health-card .recharts-tooltip-label,
+html[data-theme="light"] .health-card .recharts-tooltip-item {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .auth-shell {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .auth-panel,
+html[data-theme="light"] .auth-form {
+  background: #ffffff;
+  border-color: #dce3ed;
+}
+
+html[data-theme="light"] .auth-form {
+  color: #172033;
+}
+
+/* =========================================
+   MOBILE THEME SELECTOR
+========================================= */
+
+@media (max-width: 640px) {
+  .theme-selector {
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .theme-option {
+    gap: 3px;
+    padding: 8px 7px;
+    font-size: 10px;
+  }
+}
+
+
 html[data-theme="light"] .recharts-tooltip-wrapper {
   color: #172033;
 }
