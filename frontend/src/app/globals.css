@@ -1935,3 +1935,119 @@ html[data-theme="light"] .topbar {
     border-color 0.2s ease,
     color 0.2s ease;
 }
+
+
+/* =========================================
+   SETTINGS PAGE - TEXT ALIGNMENT FIX
+========================================= */
+
+/* Main settings content */
+.settings-container,
+.settings-section,
+.settings-card,
+.account-card,
+.password-section,
+.danger-zone {
+  box-sizing: border-box !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Prevent children from crossing card boundaries */
+.settings-container *,
+.settings-section *,
+.settings-card *,
+.account-card *,
+.password-section *,
+.danger-zone * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Correct heading and paragraph alignment */
+.settings-container h1,
+.settings-container h2,
+.settings-container h3,
+.settings-section h1,
+.settings-section h2,
+.settings-section h3,
+.settings-card h1,
+.settings-card h2,
+.settings-card h3 {
+  width: 100%;
+  margin-left: 0;
+  padding-left: 0;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.settings-container p,
+.settings-section p,
+.settings-card p,
+.account-card p,
+.danger-zone p {
+  margin-left: 0;
+  padding-left: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Form labels and controls */
+.settings-container label,
+.settings-section label,
+.settings-card label {
+  display: block;
+  width: 100%;
+  margin-left: 0;
+}
+
+.settings-container input,
+.settings-container textarea,
+.settings-container select,
+.settings-section input,
+.settings-section textarea,
+.settings-section select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Buttons should remain inside their parent */
+.settings-container button,
+.settings-section button,
+.settings-card button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Responsive padding */
+@media (max-width: 768px) {
+  .settings-container,
+  .settings-section,
+  .settings-card,
+  .account-card,
+  .password-section,
+  .danger-zone {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-container,
+  .settings-section,
+  .settings-card,
+  .account-card,
+  .password-section,
+  .danger-zone {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
