@@ -1,3 +1,4 @@
+
 "use client";
 
 export default function DebugPanel({
@@ -12,148 +13,165 @@ export default function DebugPanel({
   const suggestedFix = result.suggested_fix;
 
   return (
-    <div className="card space-y-4">
-      <h3 className="font-bold text-cyan-400">
+    <div className="card w-full min-w-0 max-w-full overflow-hidden space-y-4 box-border">
+
+      {/* Debug Result Header */}
+      <h3 className="max-w-full break-words font-bold text-cyan-500">
         Debug result
       </h3>
 
-      <p>
-        <b>Type:</b> {result.error?.type}
-      </p>
+      {/* Error Type */}
+      <div className="w-full min-w-0 max-w-full break-words [overflow-wrap:anywhere]">
+        <b>Type:</b>{" "}
+        {result.error?.type || "Unknown"}
+      </div>
 
-      <p>
-        <b>Diagnosis:</b> {result.diagnosis}
-      </p>
+      {/* Diagnosis */}
+      <div className="w-full min-w-0 max-w-full break-words leading-7 [overflow-wrap:anywhere]">
+        <b>Diagnosis:</b>{" "}
+        {result.diagnosis || "No diagnosis available."}
+      </div>
 
-      <ul className="list-disc pl-5">
-        {result.suggestions?.map(
-          (x: string, i: number) => (
-            <li key={i}>{x}</li>
-          )
-        )}
-      </ul>
+      {/* Suggestions */}
+      {result.suggestions?.length > 0 && (
+        <ul className="w-full min-w-0 max-w-full list-disc space-y-2 pl-5">
+          {result.suggestions.map(
+            (x: string, i: number) => (
+              <li
+                key={i}
+                className="min-w-0 max-w-full break-words leading-6 [overflow-wrap:anywhere]"
+              >
+                {x}
+              </li>
+            )
+          )}
+        </ul>
+      )}
 
-      <p>
+      {/* Verification Status */}
+      <div className="w-full min-w-0 max-w-full break-words">
         <b>Verified:</b>{" "}
         <span
           className={
             result.verified
-              ? "text-emerald-400"
-              : "text-red-400"
+              ? "text-emerald-500"
+              : "text-red-500"
           }
         >
           {String(result.verified)}
         </span>
-      </p>
+      </div>
 
-      {/* Patch information */}
+      {/* Patch Information */}
       {result.changed !== undefined && (
-        <div className="space-y-3 border-t border-white/10 pt-4">
+        <div className="w-full min-w-0 max-w-full space-y-4 border-t border-slate-300/40 pt-4">
 
-          {/* Automatic fix status */}
-          <p>
+          {/* Automatic Fix Status */}
+          <div className="min-w-0 max-w-full break-words">
             <b>Automatic fix:</b>{" "}
             <span
               className={
                 result.changed
-                  ? "text-amber-300"
-                  : "text-slate-400"
+                  ? "text-amber-500"
+                  : "text-slate-500"
               }
             >
               {result.changed
                 ? "Applied"
                 : "Not applied"}
             </span>
-          </p>
+          </div>
 
-          {/* Patch note */}
+          {/* Patch Note */}
           {result.note && (
-            <div className="rounded-xl border border-white/10 bg-black/20 p-3 text-sm leading-6 text-slate-300">
-              <b className="text-slate-200">
+            <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-300/40 bg-slate-500/5 p-3 text-sm leading-6 text-slate-600 dark:text-slate-300 box-border">
+              <b className="text-slate-800 dark:text-slate-200">
                 Patch note:
               </b>{" "}
-              {result.note}
+              <span className="break-words [overflow-wrap:anywhere]">
+                {result.note}
+              </span>
             </div>
           )}
 
-          {/* Suggested fix */}
+          {/* Suggested Fix */}
           {suggestedFix?.code && (
-            <div className="space-y-3">
+            <div className="w-full min-w-0 max-w-full space-y-3">
 
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
+              <div className="w-full min-w-0 max-w-full">
+
+                <p className="mb-2 break-words text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">
                   Suggested Fix
                 </p>
 
-                <pre className="overflow-x-auto rounded-xl border border-cyan-400/20 bg-black/30 p-4 text-sm leading-6 text-slate-200">
-                  <code>
-                    {suggestedFix.code}
-                  </code>
-                </pre>
+                {/* Scrollable code container */}
+                <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-cyan-400/20 bg-slate-100 dark:bg-slate-950">
+                  <pre className="block w-full min-w-0 max-w-full overflow-x-auto p-4 text-sm leading-6 text-slate-800 dark:text-slate-200">
+                    <code className="block w-max min-w-full whitespace-pre">
+                      {suggestedFix.code}
+                    </code>
+                  </pre>
+                </div>
               </div>
 
-              {/* Suggestion details */}
-              <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-sm leading-6 text-amber-200/80">
+              {/* Suggestion Details */}
+              <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-sm leading-6 text-amber-700 dark:text-amber-200/80 box-border">
 
-                <p>
+                <p className="break-words [overflow-wrap:anywhere]">
                   <b>Suggested change:</b>{" "}
                   Qubit {suggestedFix.invalid_qubit}{" "}
-                  → Qubit{" "}
-                  {suggestedFix.suggested_qubit}
+                  → Qubit {suggestedFix.suggested_qubit}
                 </p>
 
-                <p className="mt-1">
+                <p className="mt-2 break-words [overflow-wrap:anywhere]">
                   <b>Gate:</b>{" "}
                   {suggestedFix.gate}
                 </p>
 
-                <p className="mt-1">
+                <p className="mt-2 break-words [overflow-wrap:anywhere]">
                   <b>Line:</b>{" "}
                   {suggestedFix.line}
                 </p>
 
                 {suggestedFix.warning && (
-                  <p className="mt-2">
+                  <p className="mt-2 break-words [overflow-wrap:anywhere]">
                     ⚠ {suggestedFix.warning}
                   </p>
                 )}
-
               </div>
 
-              {/* Apply Suggested Fix button */}
+              {/* Apply Suggested Fix */}
               {onApplyFix && (
                 <button
                   type="button"
-                  className="btn btn-primary w-full"
+                  className="btn btn-primary w-full min-w-0 max-w-full"
                   onClick={() =>
-                    onApplyFix(
-                      suggestedFix.code
-                    )
+                    onApplyFix(suggestedFix.code)
                   }
                 >
                   Apply Suggested Fix
                 </button>
               )}
-
             </div>
           )}
 
-          {/* Automatically fixed code */}
-          {result.changed &&
-            result.fixed_code && (
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Fixed code
-                </p>
+          {/* Automatically Fixed Code */}
+          {result.changed && result.fixed_code && (
+            <div className="w-full min-w-0 max-w-full">
 
-                <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/30 p-4 text-sm leading-6 text-slate-200">
-                  <code>
+              <p className="mb-2 break-words text-xs font-bold uppercase tracking-wider text-slate-500">
+                Fixed code
+              </p>
+
+              <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-300/40 bg-slate-100 dark:bg-slate-950">
+                <pre className="block w-full min-w-0 max-w-full overflow-x-auto p-4 text-sm leading-6 text-slate-800 dark:text-slate-200">
+                  <code className="block w-max min-w-full whitespace-pre">
                     {result.fixed_code}
                   </code>
                 </pre>
               </div>
-            )}
-
+            </div>
+          )}
         </div>
       )}
     </div>
