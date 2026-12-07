@@ -2051,3 +2051,71 @@ html[data-theme="light"] .topbar {
     padding-right: 12px;
   }
 }
+
+
+/* ==========================================
+   SETTINGS PAGE - WIDTH AND PADDING REPAIR
+========================================== */
+
+html[data-theme="light"] main:has(
+  input[placeholder="Enter your name"]
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: clip !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+/* Prevent settings content from exceeding its parent */
+main:has(input[placeholder="Enter your name"]) * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Constrain profile and settings cards */
+main:has(input[placeholder="Enter your name"]) section,
+main:has(input[placeholder="Enter your name"]) article {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Fix form controls */
+main:has(input[placeholder="Enter your name"]) input,
+main:has(input[placeholder="Enter your name"]) textarea,
+main:has(input[placeholder="Enter your name"]) select {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Add proper spacing inside cards */
+main:has(input[placeholder="Enter your name"]) .card {
+  padding: 24px !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Prevent headings and descriptions from touching edges */
+main:has(input[placeholder="Enter your name"]) h1,
+main:has(input[placeholder="Enter your name"]) h2,
+main:has(input[placeholder="Enter your name"]) h3,
+main:has(input[placeholder="Enter your name"]) p,
+main:has(input[placeholder="Enter your name"]) label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  main:has(input[placeholder="Enter your name"]) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  main:has(input[placeholder="Enter your name"]) .card {
+    padding: 16px !important;
+  }
+}
